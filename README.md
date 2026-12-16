@@ -66,11 +66,21 @@ Windows 11 gaming, peripheral, audio, and UI configuration repository tailored s
 
 ## Repository Contents
 
-- [`scripts/Apply-GamingOptimization.ps1`](scripts/Apply-GamingOptimization.ps1) — Re-applies all power, USB, GPU/gaming, Wi-Fi, and default border settings (run elevated as Administrator).
-- [`scripts/Revert-GamingOptimization.ps1`](scripts/Revert-GamingOptimization.ps1) — Reverts the changes back to the prior defaults (run elevated as Administrator).
-- [`scripts/Verify-SystemConfig.ps1`](scripts/Verify-SystemConfig.ps1) — Read-only verification script to inspect current power, GPU, Wi-Fi, audio, and DWM border settings.
+- [`Apply-Optimization.bat`](Apply-Optimization.bat) — 1-click launcher (auto-prompts for UAC Admin and runs `Apply-GamingOptimization.ps1`).
+- [`Revert-Optimization.bat`](Revert-Optimization.bat) — 1-click launcher (auto-prompts for UAC Admin and runs `Revert-GamingOptimization.ps1`).
+- [`Verify-Config.bat`](Verify-Config.bat) — 1-click read-only launcher to inspect your current settings without modifying anything.
+- [`scripts/Apply-GamingOptimization.ps1`](scripts/Apply-GamingOptimization.ps1) — Core PowerShell script (supports optional `-SkipWifi` and `-SkipAppearance` flags).
+- [`scripts/Revert-GamingOptimization.ps1`](scripts/Revert-GamingOptimization.ps1) — Reverts the changes back to prior defaults.
+- [`scripts/Verify-SystemConfig.ps1`](scripts/Verify-SystemConfig.ps1) — Read-only verification script for power, GPU, Wi-Fi, audio, and DWM border settings.
 
-## Usage
+## Quick Install (Recommended)
+
+1. Download the latest `.zip` from **[Releases](../../releases)**.
+2. Right-click the `.zip` → **Extract All...**
+3. Double-click **`Apply-Optimization.bat`** and click **Yes** on the UAC prompt.
+4. Reboot when convenient so **HAGS** is active at kernel startup.
+
+## PowerShell CLI Usage
 
 ```powershell
 # Inspect current configuration (no admin required)
@@ -78,6 +88,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Verify-SystemConfi
 
 # Re-apply optimizations (run from an elevated PowerShell prompt)
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Apply-GamingOptimization.ps1
+
+# Optional flags: keep your current Wi-Fi or window border accent settings
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Apply-GamingOptimization.ps1 -SkipWifi -SkipAppearance
 
 # Revert optimizations (run from an elevated PowerShell prompt)
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Revert-GamingOptimization.ps1

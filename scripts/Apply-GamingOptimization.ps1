@@ -6,7 +6,10 @@
     Run from an elevated (Administrator) PowerShell session.
 #>
 [CmdletBinding()]
-param()
+param(
+    [switch]$SkipWifi,
+    [switch]$SkipAppearance
+)
 
 $ErrorActionPreference = 'Stop'
 
@@ -51,17 +54,25 @@ foreach ($dev in $usbTargets) {
 Write-Host '4. Enabling Hardware-Accelerated GPU Scheduling (HAGS)...'
 Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers' -Name 'HwSchMode' -Value 2 -Type DWord
 
-Write-Host '5. Applying low-latency Killer Wi-Fi 6E settings...'
-$wifi = Get-NetAdapter -Name 'Wi-Fi' -ErrorAction SilentlyContinue
-if ($wifi) {
-    Set-NetAdapterAdvancedProperty -Name 'Wi-Fi' -DisplayName 'Packet Coalescing' -DisplayValue 'Disabled' -NoRestart -ErrorAction SilentlyContinue
-    Set-NetAdapterAdvancedProperty -Name 'Wi-Fi' -DisplayName 'MIMO Power Save Mode' -DisplayValue 'No SMPS' -NoRestart -ErrorAction SilentlyContinue
-    Set-NetAdapterAdvancedProperty -Name 'Wi-Fi' -DisplayName 'Preferred Band' -DisplayValue '5. Prefer 5GHz + 6GHz band' -NoRestart -ErrorAction SilentlyContinue
-    Restart-NetAdapter -Name 'Wi-Fi'
+if (-not $SkipWifi) {
+    Write-Host '5. Applying low-latency Intel/Killer Wi-Fi 6E settings...'
+    $wifi = Get-NetAdapter -Name 'Wi-Fi' -ErrorAction SilentlyContinue
+    if ($wifi) {
+        Set-NetAdapterAdvancedProperty -Name 'Wi-Fi' -DisplayName 'Packet Coalescing' -DisplayValue 'Disabled' -NoRestart -ErrorAction SilentlyContinue
+        Set-NetAdapterAdvancedProperty -Name 'Wi-Fi' -DisplayName 'MIMO Power Save Mode' -DisplayValue 'No SMPS' -NoRestart -ErrorAction SilentlyContinue
+        Set-NetAdapterAdvancedProperty -Name 'Wi-Fi' -DisplayName 'Preferred Band' -DisplayValue '5. Prefer 5GHz + 6GHz band' -NoRestart -ErrorAction SilentlyContinue
+        Restart-NetAdapter -Name 'Wi-Fi'
+    }
+} else {
+    Write-Host '5. Skipping Wi-Fi tuning (-SkipWifi).'
 }
 
-Write-Host '6. Restoring default Windows 11 window border behavior (keeping Dark Mode)...'
-Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\DWM' -Name 'ColorPrevalence' -Value 0 -Type DWord
-Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name 'ColorPrevalence' -Value 0 -Type DWord
+if (-not $SkipAppearance) {
+    Write-Host '6. Restoring default Windows 11 window border behavior (keeping Dark Mode)...'
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\DWM' -Name 'ColorPrevalence' -Value 0 -Type DWord
+    Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name 'ColorPrevalence' -Value 0 -Type DWord
+} else {
+    Write-Host '6. Skipping appearance changes (-SkipAppearance).'
+}
 
 Write-Host 'Done. Reboot when convenient to ensure HAGS is active at kernel startup.'
