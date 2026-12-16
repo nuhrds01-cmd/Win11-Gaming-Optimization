@@ -4,6 +4,12 @@
 
 Windows 11 gaming, peripheral, audio, and UI configuration repository tailored specifically for this **Acer Predator PHN16S-71** laptop (`Intel Core Ultra 9 275HX`, `NVIDIA GeForce RTX 5070 Ti Laptop GPU`, `32 GB DDR5-6400`, `2560×1600 @ 240 Hz`), tuned for **Xbox PC App** and **Steam** with a **GameSir G7 Pro 8K** controller and **SteelSeries Arctis Nova Pro Wireless** headset.
 
+## Why Use This Optimization?
+
+| ![Zero USB Throttling](assets/usb-throttling.jpg) | ![Smoother Frametimes](assets/smoother-frametimes.jpg) | ![Low-Jitter Wi-Fi 6E](assets/low-jitter-wifi.jpg) |
+| :---: | :---: | :---: |
+| **Zero USB Throttling**<br>Disables AC USB selective suspend & device power-off for steady 8K polling and wireless DAC audio. | **Smoother Frametimes**<br>Enables HAGS, AC PCIe ASPM Off, Game Mode, and Windowed Flip-Model optimizations. | **Low-Jitter Wi-Fi 6E**<br>Disables Packet Coalescing & SMPS power saving while prioritizing 5 GHz / 6 GHz bands. |
+
 ---
 
 ## System Specifications
