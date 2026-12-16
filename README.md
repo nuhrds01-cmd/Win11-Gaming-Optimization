@@ -1,3 +1,5 @@
+![Win11 Gaming Optimization Banner](assets/banner.jpg)
+
 # Win11-Gaming-Optimization
 
 Windows 11 gaming, peripheral, audio, and UI configuration repository tailored specifically for this **Acer Predator PHN16S-71** laptop (`Intel Core Ultra 9 275HX`, `NVIDIA GeForce RTX 5070 Ti Laptop GPU`, `32 GB DDR5-6400`, `2560×1600 @ 240 Hz`), tuned for **Xbox PC App** and **Steam** with a **GameSir G7 Pro 8K** controller and **SteelSeries Arctis Nova Pro Wireless** headset.
