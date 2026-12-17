@@ -73,6 +73,12 @@ Windows 11 gaming, peripheral, audio, and UI configuration repository tailored s
 - [`scripts/Revert-GamingOptimization.ps1`](scripts/Revert-GamingOptimization.ps1) — Reverts the changes back to prior defaults.
 - [`scripts/Verify-SystemConfig.ps1`](scripts/Verify-SystemConfig.ps1) — Read-only verification script for power, GPU, Wi-Fi, audio, and DWM border settings.
 
+## Patch notes
+
+- Apply turns on AutoHDR and optimizations for windowed games, including when those flags were already present and set to off.
+- Apply saves the previous Game Mode, DirectX, HAGS, USB, Wi-Fi, and accent-color values in `%LOCALAPPDATA%\Win11-Gaming-Optimization\last-apply.json`. Revert restores that snapshot. Wi-Fi or window borders you skipped stay skipped, and USB devices that were already set not to power off are not turned back on.
+- If you applied an older copy of this script, run Apply once after updating so the next Revert has a snapshot of this PC.
+
 ## Quick Install (Recommended)
 
 1. Download the latest `.zip` from **[Releases](../../releases)**.
@@ -92,6 +98,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Apply-GamingOptimi
 # Optional flags: keep your current Wi-Fi or window border accent settings
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Apply-GamingOptimization.ps1 -SkipWifi -SkipAppearance
 
-# Revert optimizations (run from an elevated PowerShell prompt)
+# Revert optimizations (run from an elevated PowerShell prompt).
+# Apply records the previous Game Mode, DirectX, HAGS, USB, Wi-Fi, and accent
+# values in %LOCALAPPDATA%\Win11-Gaming-Optimization\last-apply.json.
+# Revert restores that snapshot, so -SkipWifi / -SkipAppearance stays skipped
+# and USB devices that were already powered off are not turned back on.
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Revert-GamingOptimization.ps1
 ```
