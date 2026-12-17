@@ -92,6 +92,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Apply-GamingOptimi
 # Optional flags: keep your current Wi-Fi or window border accent settings
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Apply-GamingOptimization.ps1 -SkipWifi -SkipAppearance
 
-# Revert optimizations (run from an elevated PowerShell prompt)
+# Revert optimizations (run from an elevated PowerShell prompt).
+# Apply records the previous Game Mode, DirectX, HAGS, USB, Wi-Fi, and accent
+# values in %LOCALAPPDATA%\Win11-Gaming-Optimization\last-apply.json.
+# Revert restores that snapshot, so -SkipWifi / -SkipAppearance stays skipped
+# and USB devices that were already powered off are not turned back on.
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Revert-GamingOptimization.ps1
 ```
